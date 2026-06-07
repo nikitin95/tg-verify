@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=rrjximwzhomolufslihz"
+    },
+    "telegram-mcp": {
+          "command": "/Users/nikita/.local/bin/uv",
+          "args": [
+            "--directory",
+            "/Users/nikita/Desktop/projects/telegram-mcp",
+            "run",
+            "main.py"
+          ]
+        }
+  }
+}

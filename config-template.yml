@@ -1,0 +1,41 @@
+# tg-verify Configuration Template
+# Copy to tg-verify-config.yml and fill in your values
+
+telegram:
+  # Bot username WITHOUT the @ prefix
+  # Example: "my_awesome_bot"
+  bot_username: ""  # REQUIRED
+
+  # Numeric chat ID (or @username) to use for live test interactions.
+  # This should be a dedicated test chat — NOT a production group or channel.
+  # To find your chat ID: forward a message to @userinfobot or check bot API getUpdates.
+  # Example: "-1001234567890" or "123456789"
+  test_chat_id: ""  # REQUIRED
+
+supabase:
+  # Supabase project ref — auto-detected from .mcp.json if left empty.
+  # Only set this if you need to override the value from .mcp.json.
+  # Example: "rrjximwzhomolufslihz"
+  project_ref: ""  # OPTIONAL
+
+verification:
+  # Seconds to wait for the bot to respond before marking as TIMEOUT
+  timeout_seconds: 30
+
+  # How many times to retry fetching a response before giving up
+  retry_attempts: 3
+
+report:
+  # Maximum number of rows in the findings table.
+  # Findings beyond this limit are aggregated into a summary line.
+  max_findings: 50
+
+# Environment Variable Overrides:
+# Any setting can be overridden at runtime using this naming pattern:
+#   SPECKIT_TG_VERIFY_{SECTION}_{KEY}
+#
+# Examples:
+#   SPECKIT_TG_VERIFY_TELEGRAM_BOT_USERNAME=my_bot
+#   SPECKIT_TG_VERIFY_TELEGRAM_TEST_CHAT_ID=123456789
+#   SPECKIT_TG_VERIFY_VERIFICATION_TIMEOUT_SECONDS=60
+#   SPECKIT_TG_VERIFY_REPORT_MAX_FINDINGS=100
