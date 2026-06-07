@@ -47,12 +47,25 @@ If `spec.md` or `tasks.md` are missing, **stop**:
 ❌ tg-verify requires spec.md and tasks.md. Run /speckit.specify and /speckit.tasks first.
 ```
 
-### 1.3 Verify MCP servers are reachable
+### 1.3 Verify bot server is running
+
+Before testing anything, check that the bot's webhook endpoint is reachable. Read the project for a base URL hint (check `.env`, `config.yml`, or any file containing `WEBHOOK_URL`, `BASE_URL`, or `ngrok`). If a URL is found, make a lightweight HTTP check (e.g., GET `/health` or `/`). If the server is not reachable, stop immediately:
+
+```
+❌ tg-verify: Bot server is not reachable at {url}.
+   Start your bot first, then retry. Example:
+     Terminal 1 → ngrok http 8000
+     Terminal 2 → uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+If no URL hint is found, skip this check and continue — the bot may use polling instead of webhooks.
+
+### 1.5 Verify MCP servers are reachable
 
 - **telegram-mcp**: Call `get_updates` with `limit=1`. If it fails with a connection error, stop with a clear message asking the user to start the telegram-mcp server.
 - **supabase**: Call `list_tables`. If it fails, stop with a message asking the user to connect the Supabase MCP server.
 
-### 1.4 Load configuration
+### 1.6 Load configuration
 
 Read `.specify/extensions/tg-verify/tg-verify-config.yml`. Extract:
 - `telegram.bot_username` — required; stop if empty
